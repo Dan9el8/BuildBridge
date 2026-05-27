@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Construction Agreement</title>
+    <style>
+        body {
+            font-family: 'DejaVu Sans', 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 40px;
+            color: #333;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 10px;
+        }
+        .header h1 {
+            color: #2c3e50;
+            margin: 0;
+        }
+        .header p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        .content {
+            margin: 20px 0;
+        }
+        .section {
+            margin-bottom: 25px;
+        }
+        .section-title {
+            background-color: #ecf0f1;
+            padding: 8px 12px;
+            font-weight: bold;
+            font-size: 18px;
+            border-left: 4px solid #3498db;
+            margin-bottom: 15px;
+        }
+        .clause {
+            margin-bottom: 15px;
+        }
+        .clause-number {
+            font-weight: bold;
+            display: inline-block;
+            width: 30px;
+        }
+        .signature-area {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .signature-box {
+            width: 45%;
+            border-top: 1px solid #000;
+            margin-top: 30px;
+            padding-top: 10px;
+            text-align: center;
+        }
+        .footer {
+            margin-top: 50px;
+            font-size: 12px;
+            text-align: center;
+            color: #7f8c8d;
+            border-top: 1px solid #bdc3c7;
+            padding-top: 20px;
+        }
+        .placeholder {
+            color: #95a5a6;
+            font-style: italic;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        td, th {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Construction Agreement</h1>
+    <p>This Agreement is made and entered into on <span class="placeholder" th:text="${agreementDate}">[Date]</span></p>
+</div>
+
+<div class="content">
+    <!-- Parties -->
+    <div class="section">
+        <div class="section-title">1. Parties</div>
+        <p><strong>Project Owner:</strong> <span th:text="${ownerName}">[Owner Full Name]</span><br>
+        <strong>Company:</strong> <span th:text="${ownerCompany}">[Owner Company]</span><br>
+        <strong>Email:</strong> <span th:text="${ownerEmail}">[Owner Email]</span></p>
+
+        <p><strong>Contractor:</strong> <span th:text="${contractorName}">[Contractor Full Name]</span><br>
+        <strong>Company:</strong> <span th:text="${contractorCompany}">[Contractor Company]</span><br>
+        <strong>Email:</strong> <span th:text="${contractorEmail}">[Contractor Email]</span></p>
+    </div>
+
+    <!-- Project details -->
+    <div class="section">
+        <div class="section-title">2. Project Details</div>
+        <table>
+            <tr><th>Project Title</th><td th:text="${projectTitle}">[Title]</td></tr>
+            <tr><th>Description</th><td th:text="${projectDescription}">[Description]</td></tr>
+            <tr><th>Budget (USD)</th><td th:text="${projectBudget}">[Budget]</td></tr>
+            <tr><th>Location</th><td th:text="${projectLocation}">[Location]</td></tr>
+        </table>
+    </div>
+
+    <!-- Terms and conditions -->
+    <div class="section">
+        <div class="section-title">3. Terms and Conditions</div>
+        <div class="clause"><span class="clause-number">3.1</span> Scope of Work: The Contractor agrees to perform the work described in the project description above and as further detailed in the project steps defined on the platform.</div>
+        <div class="clause"><span class="clause-number">3.2</span> Timeline: The Contractor shall complete the work within the estimated days agreed upon in the accepted proposal, subject to extensions caused by weather, material availability, or changes requested by the Owner.</div>
+        <div class="clause"><span class="clause-number">3.3</span> Payment: The Owner agrees to pay the Contractor the total budget as per the payment schedule defined in the project steps. Each payment step requires the Contractor to submit proof of payment before the Owner's approval.</div>
+        <div class="clause"><span class="clause-number">3.4</span> Changes: Any changes to the scope must be agreed in writing by both parties and may result in adjustments to budget and timeline.</div>
+        <div class="clause"><span class="clause-number">3.5</span> Dispute Resolution: Any dispute arising from this Agreement shall first be attempted to be resolved through mediation. If unresolved, the dispute shall be settled by binding arbitration in [Jurisdiction].</div>
+    </div>
+
+    <!-- Project steps summary (if provided) -->
+    <div class="section" th:if="${steps != null and !steps.isEmpty()}">
+        <div class="section-title">4. Project Steps</div>
+        <table>
+            <thead>
+                <tr><th>Step</th><th>Title</th><th>Type</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="step, iterStat : ${steps}">
+                    <td th:text="${iterStat.count}">1</td>
+                    <td th:text="${step.title}">Step Title</td>
+                    <td th:text="${step.type}">WORK/PAYMENT</td>
+                    <td th:text="${step.description}">Step description</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Signatures -->
+    <div class="section">
+        <div class="section-title">5. Signatures</div>
+        <p>By signing below, both parties acknowledge that they have read, understood, and agreed to all terms and conditions of this Agreement.</p>
+        <div class="signature-area">
+            <div class="signature-box">
+                <span class="placeholder">[Owner Signature]</span><br>
+                <strong>Project Owner</strong><br>
+                <span th:text="${ownerName}">[Owner Name]</span><br>
+                <span th:text="${ownerSignedDate}">[Date]</span>
+            </div>
+            <div class="signature-box">
+                <span class="placeholder">[Contractor Signature]</span><br>
+                <strong>Contractor</strong><br>
+                <span th:text="${contractorName}">[Contractor Name]</span><br>
+                <span th:text="${contractorSignedDate}">[Date]</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    This document is electronically generated and valid without physical signatures.<br>
+    Generated by BuildBridge Platform on <span th:text="${generationDate}">[Date]</span>
+</div>
+
+</body>
+</html>
