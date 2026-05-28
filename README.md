@@ -17,6 +17,7 @@ Detailed Software Requirement Specification: [[BuildBridge Software Requirement 
 11. License
 
 ## Key Features
+```
 Multi‑role Authentication – Contractors and Project Owners – JWT + refresh tokens
 Project Owner Experience – Create, edit, publish projects; receive proposals; approve milestones; download PDF agreements
 Contractor Dashboard – Browse open projects, submit proposals, upload work evidence (photos/videos), request milestone approvals
@@ -26,6 +27,7 @@ File Storage – All files (PDFs, images, videos) stored directly in PostgreSQL 
 Real‑time Notifications – WebSocket (STOMP) + fallback polling – toasts for new proposals, step approvals, etc.
 Dark Mode & Theming – Tailwind CSS with dark/light toggle, persisted in database
 Admin‑like Settings – Subscription plans, email notifications, account deletion
+```
 
 ## System Architecture
 BuildBridge follows a headless, layered architecture with a clear separation between the React SPA, the Spring Boot REST API, and PostgreSQL. This design ensures maintainability, scalability, and easy debugging.
@@ -43,6 +45,7 @@ Below is the overview architecture diagram:
 
 ## Tech Stack
 # Frontend
+```
 React 18 + JavaScript - Component‑driven UI
 Vite - Build tool & dev server
 Tailwind CSS + glassmorphism - Styling & dark mode
@@ -55,8 +58,10 @@ react‑dropzone - File upload (drag & drop)
 react‑signature‑canvas - Digital signatures
 react‑hot‑toast	 -  Notifications
 @hello‑pangea/dnd - Drag‑and‑drop step reordering
+```
 
 # Backend
+```
 Spring Boot 3.5.6 (Java 21)	- Core framework
 Spring Security + JWT - Authentication & authorisation
 Spring Data JPA (Hibernate)	- ORM & database access
@@ -65,8 +70,10 @@ OpenPDF	- PDF generation (agreements)
 Spring WebSocket + STOMP - Real‑time notifications
 Spring Mail	- Email sending (SMTP)
 Maven - Build & dependency management
+```
 
 # Infrastructure & DevOps
+```
 Linux (Kali / Ubuntu) - Development environment
 Docker + Docker Compose	 -  Containerisation (optional)
 GitHub Actions -	CI/CD pipeline
@@ -75,6 +82,7 @@ Vercel / Netlify - Frontend hosting
 PostgreSQL (managed) - Cloud database (AWS RDS / Neon)
 Sentry - Error tracking
 Prometheus + Grafana - Metrics & monitoring (optional)
+```
 
 ## Project Structure
 ```
@@ -116,12 +124,14 @@ buildbridge/
 ```
 
 ## Installation & Setup
+```
 Prerequisites
 Java 17+ (JDK 21 recommended)
 Maven (or use the wrapper ./mvnw)
 Node.js 18+ and npm / yarn
 PostgreSQL 15+ (running locally or via Docker)
 Git
+```
 
 ## Clone Repository
 ```
@@ -150,22 +160,26 @@ docker-compose up -d
 
 ## Deployment
 # Backend (Spring Boot)
+```
 Package as JAR: ./mvnw clean package
 Run on a VPS (e.g., AWS EC2, DigitalOcean) or platform like Render.
 Use environment variables for spring.datasource.url, jwt.secret, etc.
 Consider spring.profiles.active=prod with production‑grade settings.
+```
 
 # Frontend (React + Vite)
+```
 Build static files: npm run build
 Deploy the dist/ folder to Vercel, Netlify, or an Nginx server.
 Set VITE_API_URL to the production backend URL.
+```
 
 # Database
+```
 Use AWS RDS (PostgreSQL) or Neon (serverless).
 Run migrations with spring.jpa.hibernate.ddl-auto=update (or better, use Flyway/Liquibase).
 Environment Variables (backend)
-
-#properties
+#Properties
 #PostgreSQL
 spring.datasource.url=jdbc:postgresql://your-db-host:5432/buildbridge
 spring.datasource.username=your_user
@@ -178,16 +192,21 @@ spring.mail.host=smtp.gmail.com
 spring.mail.port=587
 spring.mail.username=you@gmail.com
 spring.mail.password=your-app-password
+```
 
 ## Testing
 # Backend unit
+```
 cd backend && ./mvnw test -	JUnit 5 + Mockito
 Backend integration	./mvnw verify - Spring Boot Test + H2
+```
 
 # Frontend unit
+```
 cd frontend && npm run test	Vitest + React - Testing Library
 E2E (frontend)	npm run test:e2e (Playwright)	- Playwright
 Load testing	- Custom k6 script in /loadtests	k6
+```
 
 # Full backend test
 ```
